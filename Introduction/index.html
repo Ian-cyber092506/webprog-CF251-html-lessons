@@ -1,94 +1,150 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="css/rwd.css?version=0.1">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Julian's Personal Profile</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Julian Paul B. Manguiat">
+  <meta name="description" content="Julian “Ian” Manguiat: BS Computer Science (Cyber Forensics) student at Asia Pacific College. Portfolio of my web programming journey.">
+  <title>Julian “Ian” Manguiat | Personal Profile</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?version=1.0">
 </head>
-<body>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
 
-    <div class="grid-container">
-
-<div class="header"><h1>Chania</h1></div>
-
-<div class="menu">
-  <ul>
-    <li>The Flight</li>
-    <li>The City</li>
-    <li>The Island</li>
-    <li>The Food</li>
-  </ul>
-</div>
-
-<div class="content">
-  <h1>The City</h1>
-  <p>Chania is the capital of the Chania region on the island of Crete.</p>
-  <p>The city can be divided in two parts, the old town and the modern city. The old town is situated next to the old harbour and is the matrix around which the whole urban area was developed.</p>
-  <p>Chania lies along the north west coast of the island Crete.</p>
-</div>  
-
-<div class="facts">
-  <h2>Facts:</h2>
-  <ul>
-    <li>Chania is a city on the island of Crete</li>
-    <li>Crete is a Greek island in the Mediterranean Sea</li>
-  </ul>
-</div>
-
-<div class="footer"><p>Resize the browser window to see the responsive effect.</p></div>
-  
-</div>
-
-
-    <header>
-        <h1>Julian's Personal Profile</h1>
-    </header>
-
-    <section>
-        <h2>About Me</h2>
-        <p>Hello! I'm Julian, a passionate learner and technology enthusiast who loves exploring new concepts, building projects, and continuously improving my skills.</p>
-    </section>
-
-    <section>
-        <h2>Education / Achievements</h2>
-        <ul>
-            <li><strong>School:</strong> Asia Pacific College (APC), School of Computing and Information Technology</li>
-            <li><strong>Year Level:</strong> Second-year student</li>
-            <li><strong>Achievements:</strong> Graduated Senior High School (2025)</li>
+  <nav class="navbar navbar-expand-md fixed-top site-nav" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Ian M.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav ms-auto align-items-md-center gap-md-1">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#journey">Journey</a></li>
+          <li class="nav-item"><a class="nav-link" href="#interests">Interests</a></li>
+          <li class="nav-item"><a class="nav-link" href="#goals">Goals</a></li>
+          <li class="nav-item"><button class="btn btn-sm theme-btn" id="themeToggle" type="button" aria-label="Switch to dark theme">Dark mode</button></li>
         </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="hero-hello">Hello, I’m Julian, but friends call me Ian.</p>
+        <h1>Julian Paul<br>Manguiat</h1>
+        <p class="hero-role">Aspiring <span id="roleText" class="role-text">cyber forensics specialist</span></p>
+        <p class="hero-sub">Second-year BS Computer Science student at Asia Pacific College, learning to build the web one commit at a time.</p>
+        <div class="hero-actions">
+          <a class="btn btn-brand" href="#journey">See my journey</a>
+          <a class="btn btn-outline-brand" href="https://github.com/Ian-cyber092506" target="_blank" rel="noopener">My GitHub</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="profile.jpg" alt="Julian sitting on a stool outdoors, wearing a dark half-zip sweater and light gray jeans" width="320" height="426">
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="about">
+      <div class="container">
+        <h2>About me</h2>
+        <div class="grid-about">
+          <p class="lead-text">I enjoy problem-solving and figuring out how software and systems work behind the scenes. Computer Science opens many paths, from web development to data and networking, and I want to keep exploring all of them.</p>
+          <dl class="facts">
+            <div><dt>School</dt><dd>Asia Pacific College, School of Computing and Information Technology</dd></div>
+            <div><dt>Course</dt><dd>BS Computer Science, Specialized in Cyber Forensics</dd></div>
+            <div><dt>Year level</dt><dd>Second-year student</dd></div>
+            <div><dt>Senior high</dt><dd>Don Bosco Technical Institute, Makati City</dd></div>
+          </dl>
+        </div>
+      </div>
     </section>
 
-    <section>
-        <h2>Course</h2>
-        <p>BSCS Computer Science Specialized in Cybersecurity</p>
-    </section>
-
-    <section>
-        <h2>CS Experience</h2>
-        <ul>
-            <li>Web Development Fundamentals (HTML, CSS, JavaScript)</li>
-            <li>Basic Database Management & SQL</li>
-            <li>Version Control with Git & GitHub</li>
+    <section class="section alt" id="skills">
+      <div class="container">
+        <h2>Skills and tools</h2>
+        <div class="filters" role="group" aria-label="Filter skills">
+          <button type="button" class="chip-btn active" data-filter="all">All</button>
+          <button type="button" class="chip-btn" data-filter="web">Web</button>
+          <button type="button" class="chip-btn" data-filter="systems">Systems and data</button>
+        </div>
+        <ul class="skill-grid" id="skillGrid">
+          <li class="skill" data-type="web"><strong>HTML and CSS</strong><span>Page structure, external stylesheets</span></li>
+          <li class="skill" data-type="web"><strong>Flexbox and Grid</strong><span>Navigation rows and page layouts</span></li>
+          <li class="skill" data-type="web"><strong>Responsive design</strong><span>Media queries and Bootstrap 5</span></li>
+          <li class="skill" data-type="web"><strong>JavaScript DOM</strong><span>Changing the page with scripts</span></li>
+          <li class="skill" data-type="web"><strong>Git and GitHub</strong><span>Branches, pull requests, issues, Pages</span></li>
+          <li class="skill" data-type="systems"><strong>Python</strong><span>Data structures, Jupyter notebooks</span></li>
+          <li class="skill" data-type="systems"><strong>Networking labs</strong><span>Cisco Packet Tracer</span></li>
+          <li class="skill" data-type="systems"><strong>Linux</strong><span>Ubuntu virtual machines</span></li>
+          <li class="skill" data-type="systems"><strong>Database design</strong><span>ER modeling</span></li>
         </ul>
+      </div>
     </section>
 
-    <section>
-        <h2>Hobbies & Interests</h2>
-        <p>Coding, reading tech blogs, digital photography, hiking, and playing strategy games.</p>
+    <section class="section" id="journey">
+      <div class="container">
+        <h2>My web programming journey</h2>
+        <p class="section-note">Built like a model-kit manual: each week adds a new part to this page.</p>
+        <ol class="steps">
+          <li><h3>Publish it</h3><p>Created my GitHub profile and the <code>webprog-CF251-html-lessons</code> repository, then put my first page live on GitHub Pages.</p></li>
+          <li><h3>Say who I am</h3><p>Wrote this profile in HTML, added my photo with alt text, and edited it right in the browser with github.dev.</p></li>
+          <li><h3>Style it</h3><p>Moved my styles to an external stylesheet on the <code>feature/css</code> branch and started making the page my own.</p></li>
+          <li><h3>Lay it out</h3><p>Used flexbox for rows and navigation, CSS Grid for the whole page, then combined both on one branch.</p></li>
+          <li><h3>Make it respond</h3><p>Added responsive design and Bootstrap 5 so the page adapts from phone to desktop.</p></li>
+          <li><h3>Bring it to life</h3><p>Added JavaScript DOM code, which powers the rotating role, theme switch, and skill filter on this page.</p></li>
+        </ol>
+      </div>
     </section>
 
-    <section>
-        <h2>Goals In Life / Dream</h2>
-        <p>To become a skilled Software Engineer, build impactful applications that solve real-world problems, and continuously grow both personally and professionally.</p>
+    <section class="section alt" id="interests">
+      <div class="container">
+        <h2>Beyond the code</h2>
+        <div class="interest-grid">
+          <article><h3>Collecting</h3><p>Gundam model kits and Hot Wheels. Snapping together small parts into something bigger is my favorite way to unwind.</p></article>
+          <article><h3>Out on the road</h3><p>Driving to green places with great views and fresh air.</p></article>
+          <article><h3>Watching and listening</h3><p>Music, movies and series, especially Marvel, and reading quotes.</p></article>
+          <article><h3>Playing and learning</h3><p>Gaming, plus chasing new technologies, especially in cybersecurity and developer tools.</p></article>
+        </div>
+      </div>
     </section>
 
-    <section class="gallery">
-        <h2>Picture Gallery</h2>
-        <p>
-            <img src="profile.jpg" alt="Julian sitting on a stool outdoors, wearing a dark half-zip sweater and light gray jeans">
-        </p>
+    <section class="section" id="goals">
+      <div class="container">
+        <h2>Goals and dream</h2>
+        <div class="grid-about">
+          <div>
+            <p class="lead-text">I want to graduate, build a stable career in tech, and use my skills to create software that helps people, while supporting my family and giving back to them.</p>
+            <p>My dream is to become a cybersecurity specialist and eventually build my own tech company that helps communities learn about online threats.</p>
+          </div>
+          <blockquote class="quote">
+            <p>“Be brave. Take risks. Nothing can substitute experience.”</p>
+            <footer>Paulo Coelho, my favorite quote</footer>
+          </blockquote>
+        </div>
+      </div>
     </section>
+  </main>
 
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Julian Paul B. Manguiat · WEBPROG CF251</p>
+      <p class="footer-links">
+        <a href="https://github.com/Ian-cyber092506" target="_blank" rel="noopener">GitHub profile</a>
+        <a href="https://github.com/Ian-cyber092506/webprog-CF251-html-lessons" target="_blank" rel="noopener">This site’s repository</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/myScript.js"></script>
 </body>
 </html>
