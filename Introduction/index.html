@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/style.css?version=1.0">
 </head>
 <body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <nav class="navbar navbar-expand-md fixed-top site-nav" id="mainNav">
     <div class="container">
@@ -28,6 +29,8 @@
           <li class="nav-item"><a class="nav-link" href="#journey">Journey</a></li>
           <li class="nav-item"><a class="nav-link" href="#interests">Interests</a></li>
           <li class="nav-item"><a class="nav-link" href="#goals">Goals</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#connect">Connect</a></li>
           <li class="nav-item"><button class="btn btn-sm theme-btn" id="themeToggle" type="button" aria-label="Switch to dark theme">Dark mode</button></li>
         </ul>
       </div>
@@ -41,6 +44,11 @@
         <h1>Julian Paul<br>Manguiat</h1>
         <p class="hero-role">Aspiring <span id="roleText" class="role-text">cyber forensics specialist</span></p>
         <p class="hero-sub">Second-year BS Computer Science student at Asia Pacific College, learning to build the web one commit at a time.</p>
+        <ul class="hero-tags" aria-label="Quick facts">
+          <li>Cyber Forensics track</li>
+          <li>Asia Pacific College</li>
+          <li>Gundam builder</li>
+        </ul>
         <div class="hero-actions">
           <a class="btn btn-brand" href="#journey">See my journey</a>
           <a class="btn btn-outline-brand" href="https://github.com/Ian-cyber092506" target="_blank" rel="noopener">My GitHub</a>
@@ -48,6 +56,7 @@
       </div>
       <figure class="hero-photo">
         <img src="profile.jpg" alt="Julian sitting on a stool outdoors, wearing a dark half-zip sweater and light gray jeans" width="320" height="426">
+        <figcaption>Ian M. · Build log, 2026</figcaption>
       </figure>
     </div>
   </header>
@@ -76,6 +85,7 @@
           <button type="button" class="chip-btn" data-filter="web">Web</button>
           <button type="button" class="chip-btn" data-filter="systems">Systems and data</button>
         </div>
+        <p class="filter-count" id="filterCount" aria-live="polite"></p>
         <ul class="skill-grid" id="skillGrid">
           <li class="skill" data-type="web"><strong>HTML and CSS</strong><span>Page structure, external stylesheets</span></li>
           <li class="skill" data-type="web"><strong>Flexbox and Grid</strong><span>Navigation rows and page layouts</span></li>
@@ -132,6 +142,37 @@
         </div>
       </div>
     </section>
+    <section class="section alt" id="gallery">
+      <div class="container">
+        <h2>Gallery</h2>
+        <p class="section-note">A few frames from outside the code editor. Tap a photo to enlarge it, then use the arrows, your keyboard or a swipe to browse.</p>
+        <div class="gallery">
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="gundammodel.jpeg" data-caption="Finished Gundam kit with gold detailing"><img src="gundammodel.jpeg" alt="Gundam model kit with blue, white and gold wings spread, standing on a display stand" width="507" height="900" loading="lazy"></button><figcaption>Finished Gundam kit with gold detailing</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="beach.jpeg" data-caption="Low tide at sunset"><img src="beach.jpeg" alt="Beach at low tide with a pale orange sunset, swimmers in the water and boats on the horizon" width="507" height="900" loading="lazy"></button><figcaption>Low tide at sunset</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="school.jpeg" data-caption="Class in the computer lab"><img src="school.jpeg" alt="Computer lab with students at desks and an online class projected on the front wall" width="900" height="675" loading="lazy"></button><figcaption>Class in the computer lab</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="gocart.jpeg" data-caption="Night laps at the go-kart track"><img src="gocart.jpeg" alt="Go-karts parked under a covered roof at a floodlit track at night, with a marshal holding a yellow flag" width="678" height="900" loading="lazy"></button><figcaption>Night laps at the go-kart track</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="outsideview.jpeg" data-caption="Sunset on the street"><img src="outsideview.jpeg" alt="Pink and orange sunset sky over a quiet residential street with parked cars" width="507" height="900" loading="lazy"></button><figcaption>Sunset on the street</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="ball.jpeg" data-caption="Pickup game at golden hour"><img src="ball.jpeg" alt="Players on a green outdoor basketball court under a blue sky with clouds" width="507" height="900" loading="lazy"></button><figcaption>Pickup game at golden hour</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="lifeoutside.jpeg" data-caption="Skull-face mural behind the bar"><img src="lifeoutside.jpeg" alt="Dimly lit bar with a colorful painted skull-face mural in an arched alcove and shelves of bottles" width="675" height="900" loading="lazy"></button><figcaption>Skull-face mural behind the bar</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="driving.jpeg" data-caption="Cloudy ride past an overpass"><img src="driving.jpeg" alt="View from a car window of an overpass under a gray sky, with the side mirror in frame" width="507" height="900" loading="lazy"></button><figcaption>Cloudy ride past an overpass</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="connect">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2>Let’s connect</h2>
+            <p>Want to see the code behind this page? Every lesson is committed to my repository, branch by branch.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-brand" href="https://github.com/Ian-cyber092506" target="_blank" rel="noopener">Visit my GitHub</a>
+            <a class="btn btn-outline-brand" href="https://github.com/Ian-cyber092506/webprog-CF251-html-lessons" target="_blank" rel="noopener">View the repository</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -143,6 +184,22 @@
       </p>
     </div>
   </footer>
+
+  <div class="modal fade" id="photoModal" tabindex="-1" aria-label="Photo viewer" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content photo-modal">
+        <button type="button" class="btn-close photo-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="viewer">
+          <button type="button" class="viewer-nav" id="photoPrev" aria-label="Previous photo">&#8249;</button>
+          <img id="photoModalImg" src="" alt="">
+          <button type="button" class="viewer-nav" id="photoNext" aria-label="Next photo">&#8250;</button>
+        </div>
+        <p class="viewer-cap"><span id="photoModalCap"></span><span class="viewer-count" id="photoModalCount"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <a class="to-top" id="toTop" href="#home" aria-label="Back to top">↑</a>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/myScript.js"></script>
