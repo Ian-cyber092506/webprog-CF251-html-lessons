@@ -130,3 +130,87 @@ code { color: var(--red); font-size: 0.9em; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* ---------- Polish additions ---------- */
+.scroll-progress { position: fixed; top: 0; left: 0; height: 4px; width: 0; z-index: 1100; background: linear-gradient(90deg, var(--blue) 0 50%, var(--red) 50% 75%, var(--yellow) 75%); }
+.site-nav { transition: box-shadow .2s; }
+.site-nav.scrolled { box-shadow: 0 6px 18px rgba(20, 33, 61, .18); }
+
+/* Hero: blueprint grid, like the paper inside a kit box */
+.hero { position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 0; opacity: .4; pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 44px 44px; -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%); mask-image: linear-gradient(to bottom, #000, transparent 85%); }
+.hero-inner { position: relative; z-index: 1; }
+.hero-tags { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1.25rem 0 0; }
+.hero-tags li { border: 1px solid var(--line); background: var(--card); padding: .15rem .8rem; font-size: .9rem; font-weight: 600; color: var(--muted); border-left: 4px solid var(--red); }
+.hero-photo figcaption { margin-top: .6rem; font-size: .85rem; color: var(--muted); text-align: center; }
+.hero-photo::before { transform-origin: left; animation: trim-in .9s .2s ease-out both; }
+@keyframes trim-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Skills */
+.filter-count { color: var(--muted); font-size: .95rem; margin: -.75rem 0 1rem; }
+.skill { transition: transform .15s, box-shadow .15s; }
+.skill:hover { transform: translateY(-3px); box-shadow: 4px 4px 0 var(--blue); }
+
+/* Journey: kit-trim colors on the step cards */
+.steps li:nth-child(3n+1) { border-top: 8px solid var(--blue); }
+.steps li:nth-child(3n+2) { border-top: 8px solid var(--red); }
+.steps li:nth-child(3n) { border-top: 8px solid var(--yellow); }
+
+/* Connect */
+.cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; background: var(--card); border: 2px solid var(--ink); border-left: 10px solid var(--red); padding: 2rem; box-shadow: 10px 10px 0 var(--blue); }
+.cta h2 { margin-bottom: .5rem; }
+.cta p { margin: 0; max-width: 32rem; color: var(--muted); }
+.cta .hero-actions { margin-top: 0; }
+
+/* Back to top */
+.to-top { position: fixed; right: 1.25rem; bottom: 1.25rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; background: var(--blue); color: #fff; border: 2px solid var(--ink); border-radius: var(--radius); font-weight: 700; text-decoration: none; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 1000; }
+[data-bs-theme="dark"] .to-top { color: #0e1626; }
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { background: var(--red); color: #fff; }
+
+@media (max-width: 480px) {
+  .cta { padding: 1.25rem; box-shadow: 6px 6px 0 var(--blue); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo::before { animation: none; }
+  .skill, .skill:hover { transition: none; transform: none; }
+}
+
+
+/* Gallery: masonry columns keep every photo at its real aspect ratio */
+.gallery { columns: 3 260px; column-gap: 1.25rem; }
+.shot { break-inside: avoid; margin: 0 0 1.25rem; background: var(--card); border: 2px solid var(--ink); padding: 10px 10px 0; transition: transform .15s, box-shadow .15s; }
+.shot:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--blue); }
+.shot:nth-child(3n+2):hover { box-shadow: 6px 6px 0 var(--red); }
+.shot:nth-child(3n):hover { box-shadow: 6px 6px 0 var(--yellow); }
+.shot-btn { display: block; width: 100%; padding: 0; border: 0; background: var(--paper-alt); cursor: zoom-in; overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; transition: transform .4s; }
+.shot-btn:hover img { transform: scale(1.04); }
+.shot figcaption { padding: .55rem .1rem .65rem; font-size: .95rem; color: var(--muted); }
+.photo-modal { position: relative; background: var(--card); border: 2px solid var(--ink); border-radius: 0; padding: 12px; }
+.viewer { display: flex; align-items: center; justify-content: center; gap: .5rem; }
+.viewer img { display: block; max-width: 100%; max-height: 74vh; width: auto; height: auto; min-width: 0; object-fit: contain; }
+.viewer-nav { flex: 0 0 auto; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; font-size: 1.8rem; line-height: 1; background: var(--blue); color: #fff; border: 2px solid var(--ink); border-radius: var(--radius); }
+[data-bs-theme="dark"] .viewer-nav { color: #0e1626; }
+.viewer-nav:hover { background: var(--red); color: #fff; }
+.viewer-cap { margin: .7rem 0 0; display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); }
+.viewer-count { font-family: var(--font-head); font-size: 1.1rem; color: var(--ink); }
+.photo-close { position: absolute; top: -14px; right: -14px; z-index: 2; background-color: var(--yellow); opacity: 1; padding: .6rem; border-radius: 0; border: 2px solid var(--ink); }
+@media (max-width: 575px) { .viewer-nav { position: absolute; bottom: 3.6rem; z-index: 2; } .viewer-nav:first-child { left: 1rem; } .viewer-nav:last-child { right: 1rem; } }
+
+/* Site-wide finishing touches */
+::selection { background: var(--yellow); color: #14213d; }
+.facts div, .interest-grid article { transition: transform .15s, box-shadow .15s; }
+.facts div:hover, .interest-grid article:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--blue); }
+.interest-grid article { border-top: 5px solid var(--blue); }
+.interest-grid article:nth-child(4n+2) { border-top-color: var(--red); }
+.interest-grid article:nth-child(4n+3) { border-top-color: var(--yellow); }
+.quote { position: relative; overflow: hidden; }
+.quote::before { content: "\201C"; position: absolute; top: -1.2rem; right: 1rem; font-family: var(--font-head); font-size: 9rem; line-height: 1; color: var(--yellow); opacity: .3; }
+.site-footer { border-top: 6px solid; border-image: linear-gradient(90deg, var(--blue) 0 50%, var(--red) 50% 75%, var(--yellow) 75%) 1; }
+@media (prefers-reduced-motion: reduce) {
+  .shot, .shot img, .facts div, .interest-grid article { transition: none; }
+  .shot:hover, .shot-btn:hover img, .facts div:hover, .interest-grid article:hover { transform: none; }
+}
