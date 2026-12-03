@@ -12,6 +12,8 @@
   function applyTheme(theme) {
     root.setAttribute("data-bs-theme", theme);
     themeBtn.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0e1626" : "#e9eef6");
     themeBtn.setAttribute(
       "aria-label",
       theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
@@ -28,6 +30,8 @@
 
   themeBtn.addEventListener("click", function () {
     var next = root.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+    root.classList.add("theme-anim");
+    setTimeout(function () { root.classList.remove("theme-anim"); }, 500);
     applyTheme(next);
     try {
       localStorage.setItem("theme", next);
