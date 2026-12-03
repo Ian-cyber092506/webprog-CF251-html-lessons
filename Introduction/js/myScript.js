@@ -136,6 +136,56 @@
     touchX = null;
   }, { passive: true });
 
+  // ---------- 8. Advanced effects: spotlight, hero tilt, scroll reveal ----------
+  var canHover = window.matchMedia("(hover: hover)").matches;
+
+  if (canHover && !reduceMotion) {
+    var ticking = false;
+    var photo = document.querySelector(".hero-photo");
+    var hero = document.getElementById("home");
+
+    document.addEventListener("mousemove", function (e) {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        root.style.setProperty("--mx", e.clientX + "px");
+        root.style.setProperty("--my", e.clientY + "px");
+        ticking = false;
+      });
+    });
+
+    hero.addEventListener("mousemove", function (e) {
+      var r = hero.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      photo.style.transform = "perspective(900px) rotateY(" + (x * 10) + "deg) rotateX(" + (-y * 8) + "deg)";
+    });
+    hero.addEventListener("mouseleave", function () {
+      photo.style.transform = "";
+    });
+  }
+
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    root.classList.add("js");
+    var targets = document.querySelectorAll(
+      ".section h2, .section-note, .lead-text, .facts div, .skill, .steps li, .interest-grid article, .shot, .quote, .cta"
+    );
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add("in");
+        io.unobserve(el);
+        setTimeout(function () { el.classList.remove("reveal", "in"); }, 1000);
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(function (el, i) {
+      el.style.setProperty("--d", ((i % 5) * 70) + "ms");
+      el.classList.add("reveal");
+      io.observe(el);
+    });
+  }
+
   // ---------- 4. Footer year ----------
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
