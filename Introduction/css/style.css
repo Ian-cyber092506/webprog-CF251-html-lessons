@@ -314,3 +314,63 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 1200; pointer-eve
 
 @media (max-width: 860px) { .section::before { opacity: .22; } .hero::after { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .blob, .chip { animation: none; } .hero-photo { transition: none; } }
+
+/* ---------- Round 5: light-mode polish (dark mode look is unchanged) ---------- */
+:root {
+  --outline: #9fb1cf;
+  --glass: rgba(255, 255, 255, .74);
+  --lift: 0 14px 30px -16px rgba(20, 33, 61, .42), 0 1px 0 rgba(255, 255, 255, .9) inset;
+  --grain: .035;
+}
+[data-bs-theme="dark"] {
+  --outline: #2b3a5c;
+  --glass: rgba(26, 38, 64, .72);
+  --lift: none;
+  --grain: .07;
+}
+:root:not([data-bs-theme="dark"]) {
+  --paper: #e9eef6;
+  --paper-alt: #dde5f1;
+  --line: #b4c1d6;
+  --blob-op: .4;
+  --g1: rgba(31, 78, 158, .26);
+  --g3: rgba(242, 183, 5, .3);
+}
+body::after { opacity: var(--grain); }
+
+/* Light mode: blobs blend into the paper so the colors glow like they do in dark */
+:root:not([data-bs-theme="dark"]) .blob { mix-blend-mode: multiply; }
+
+/* Glass cards that pick up the background colors, with real depth in light mode */
+.facts div, .skill, .steps li, .interest-grid article, .shot { background: var(--glass); box-shadow: var(--lift); }
+
+/* Stronger outlines for the big decorative type and rings */
+.section::after, .hero::after { -webkit-text-stroke-color: var(--outline); }
+.hero::after { opacity: 1; }
+.hero-inner::after { border-color: var(--outline); }
+.wordmark { -webkit-text-stroke-color: color-mix(in srgb, var(--paper) 45%, transparent); }
+
+/* Header, section bands, quote */
+.site-nav.fixed-top { background: color-mix(in srgb, var(--paper) 68%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+.section.alt { border-block: 1px solid var(--line); }
+:root:not([data-bs-theme="dark"]) .quote { background: linear-gradient(135deg, #14213d, #243a6b); color: #eceff3; }
+:root:not([data-bs-theme="dark"]) .quote footer { color: #dfe4eb; }
+
+/* Buttons */
+.btn-brand, .btn-outline-brand { transition: transform .15s, box-shadow .15s, background-color .15s, color .15s; }
+.btn-brand:hover, .btn-outline-brand:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--yellow); }
+.btn-brand:active, .btn-outline-brand:active { transform: none; box-shadow: none; }
+
+/* Smooth cross-fade when the theme switches (class is added briefly by JS) */
+html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+  transition: background-color .45s ease, color .45s ease, border-color .45s ease, box-shadow .45s ease !important;
+}
+
+/* Skip link for keyboard users */
+.skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 2000; background: var(--yellow); color: #14213d; padding: .5rem 1rem; border: 2px solid var(--ink); font-weight: 600; transition: top .15s; }
+.skip-link:focus { top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-brand:hover, .btn-outline-brand:hover { transform: none; }
+  html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transition: none !important; }
+}
